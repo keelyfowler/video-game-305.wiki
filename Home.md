@@ -25,38 +25,10 @@ Backend: Firebase
 Database: Firebase, Firestore
 APIs: 
 
-Wiki Contents
-Use the links below to navigate through the wiki:
-🔧 Setup & Installation
-Getting Started
-Installation Guide
-Environment Setup
-💻 Development
-Project Structure
-Frontend Documentation
-[Backend Documentation](https://github.com/keelyfowler/video-game-305/wiki/Home/Backend)
-API Integration
-🎮 Features & Usage
-User Guide
-Game Tracking System
-[Search & Filters](https://github.com/keelyfowler/video-game-305/wiki/Home/Search)
-🧪 Testing
-Testing Overview
-Unit Tests
-Bug Tracking
-🤝 Contributing
-How to Contribute
-Code Style Guide
-Pull Request Process
-📄 Additional Info
-FAQ
-Known Issues
-Future Improvements
-🎯 Project Goals
-Build a clean and intuitive UI
-Ensure efficient data management
-Support scalability for future features
-Encourage collaboration and contributions
-👥 Team
-Add your team members here
-Include roles (Frontend, Backend, etc.)
+### Wiki Contents
+- API Documentation
+- Architecture
+- Backend services
+- Database schema
+- Metrics
+- UX Flow
