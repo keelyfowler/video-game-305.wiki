@@ -2,7 +2,7 @@
 Welcome to the Video Game Tracker App Wiki!
 This wiki serves as the central hub for everything related to our project, from setup and features to development and documentation.
 
-Overview
+### Overview
 The Video Game Tracker App is designed to help users:
 - Track games they’ve played, are playing, or want to play
 - Organize game libraries across platforms
