@@ -21,11 +21,11 @@ This project focuses on creating an intuitive, user-friendly experience while ma
 
 ### Tech Stack
 Frontend: Flutterflow
-Backend: (Node.js / Flask / etc.)
-Database: (MongoDB / Firebase / etc.)
-APIs: (RAWG API, IGDB, etc.)
-(Update this section with your actual technologies)
-📂 Wiki Contents
+Backend: Firebase
+Database: Firebase, Firestore
+APIs: 
+
+Wiki Contents
 Use the links below to navigate through the wiki:
 🔧 Setup & Installation
 Getting Started
