@@ -10,15 +10,17 @@ The Video Game Tracker App is designed to help users:
 - Discover and manage gaming habits
 
 This project focuses on creating an intuitive, user-friendly experience while maintaining scalable and efficient backend functionality.
-🚀 Features
-✅ Add and manage games
-📊 Track playtime and completion status
-🏷️ Categorize games (e.g., Completed, Playing, Wishlist)
-🔍 Search and filter games
-👤 User profiles and personalized libraries
-☁️ (Optional) Cloud sync / database storage
-🛠️ Tech Stack
-Frontend: (React / HTML / CSS / etc.)
+
+### Features
+- Add and manage games
+- Track playtime and completion status
+- Categorize games (e.g., Completed, Playing, Wishlist)
+- Search and filter games
+- User profiles and personalized libraries
+- Cloud sync / database storage
+
+### Tech Stack
+Frontend: Flutterflow
 Backend: (Node.js / Flask / etc.)
 Database: (MongoDB / Firebase / etc.)
 APIs: (RAWG API, IGDB, etc.)
