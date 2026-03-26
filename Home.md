@@ -1,5 +1,5 @@
 ## Video Game Tracker App Wiki
-Welcome to the Video Game Tracker App Wiki!``
+Welcome to the Video Game Tracker App Wiki!
 This wiki serves as the central hub for everything related to our project, from setup and features to development and documentation.
 
 ### Wiki Contents
