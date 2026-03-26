@@ -28,9 +28,11 @@ Handles business logic, processes requests, and connects the frontend with the d
 ### Core Service: Game Management API
 This service manages all operations related to tracking games in a user’s library.
 
+
+
 ### Example Endpoints
 `GET /games`
-- Retrieves all games associated with a user
+* Retrieves all games associated with a user
 - Supports filtering (status, genre, platform)
 `POST /games`
 - Adds a new game to the user’s library
