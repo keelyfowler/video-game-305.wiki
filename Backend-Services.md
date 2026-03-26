@@ -53,6 +53,7 @@ This function returns a random game recommendation based on optional filters.
 - Called when the user requests a recommendation (e.g., “Suggest a Game” button)
 **Example Implementation**
 
+
 `app.get('/recommendation', async (req, res) => {`
   `try {`
     `const genre = req.query.genre;`
