@@ -56,36 +56,36 @@ This function returns a random game recommendation based on optional filters.
 **Example Implementation**
 
 
-`app.get('/recommendation', async (req, res) => {`
-  `try {`
-    `const genre = req.query.genre;`
+`app.get('/recommendation', async (req, res) => {
+  try {
+    const genre = req.query.genre;
 
     let query = db.collection('games');
 
-    `if (genre) {`
-      `query = query.where('genre', '==', genre);`
-    `}`
+    if (genre) {
+      query = query.where('genre', '==', genre);
+    }
 
-    `const snapshot = await query.get();`
+    const snapshot = await query.get();
 
-    `if (snapshot.empty) {`
-      `return res.status(404).json({ error: 'No games found' });`
-    `}`
+    if (snapshot.empty) {
+      return res.status(404).json({ error: 'No games found' });
+    }
 
-    `const games = [];`
-    `snapshot.forEach(doc => {`
-      `games.push(doc.data());`
-    `});`
+    const games = [];
+    snapshot.forEach(doc => {
+      games.push(doc.data());
+    });
 
-    `const randomGame = games[Math.floor(Math.random() * games.length)];`
+    const randomGame = games[Math.floor(Math.random() * games.length)];
 
-    `res.status(200).json(randomGame);`
+    res.status(200).json(randomGame);
 
-  `} catch (error) {`
-    `console.error('Error fetching recommendation:', error);`
-    `res.status(500).json({ error: 'Internal server error' });`
-  `}`
-`});`
+  } catch (error) {
+    console.error('Error fetching recommendation:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});`
 
 🚀 Deployment
 Backend services are deployed using:
