@@ -2,6 +2,14 @@
 Welcome to the Video Game Tracker App Wiki!
 This wiki serves as the central hub for everything related to our project, from setup and features to development and documentation.
 
+### Wiki Contents
+- [API Documentation](https://github.com/keelyfowler/video-game-305/wiki/API-Documentation)
+- [Architecture](https://github.com/keelyfowler/video-game-305/wiki/Architecture)
+- [Backend services](https://github.com/keelyfowler/video-game-305/wiki/Backend-Services)
+- [Database schema](https://github.com/keelyfowler/video-game-305/wiki/Database-Schema)
+- [Metrics](https://github.com/keelyfowler/video-game-305/wiki/Metrics)
+- [UX Flow](https://github.com/keelyfowler/video-game-305/wiki/UX-Flow)
+
 ### Overview
 The Video Game Tracker App is designed to help users:
 - Track games they’ve played, are playing, or want to play
@@ -24,11 +32,3 @@ Frontend: Flutterflow
 Backend: Firebase
 Database: Firebase, Firestore
 APIs: 
-
-### Wiki Contents
-- [API Documentation](https://github.com/keelyfowler/video-game-305/wiki/API-Documentation)
-- [Architecture](https://github.com/keelyfowler/video-game-305/wiki/Architecture)
-- [Backend services](https://github.com/keelyfowler/video-game-305/wiki/Backend-Services)
-- [Database schema](https://github.com/keelyfowler/video-game-305/wiki/Database-Schema)
-- [Metrics](https://github.com/keelyfowler/video-game-305/wiki/Metrics)
-- [UX Flow](https://github.com/keelyfowler/video-game-305/wiki/UX-Flow)
