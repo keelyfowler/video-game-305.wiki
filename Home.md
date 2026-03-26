@@ -26,9 +26,9 @@ Database: Firebase, Firestore
 APIs: 
 
 ### Wiki Contents
-- API Documentation
-- Architecture
-- Backend services
-- Database schema
-- Metrics
-- UX Flow
+- [API Documentation](https://github.com/keelyfowler/video-game-305/wiki/API-Documentation)
+- [Architecture](https://github.com/keelyfowler/video-game-305/wiki/Architecture)
+- [Backend services](https://github.com/keelyfowler/video-game-305/wiki/Backend-Services)
+- [Database schema](https://github.com/keelyfowler/video-game-305/wiki/Database-Schema)
+- [Metrics](https://github.com/keelyfowler/video-game-305/wiki/Metrics)
+- [UX Flow](https://github.com/keelyfowler/video-game-305/wiki/UX-Flow)
