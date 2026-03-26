@@ -32,12 +32,15 @@ This service manages all operations related to tracking games in a user’s libr
 
 ### Example Endpoints
 `GET /games`
-* Retrieves all games associated with a user
+- Retrieves all games associated with a user
 - Supports filtering (status, genre, platform)
+
 `POST /games`
 - Adds a new game to the user’s library
+
 `PUT /games/:id`
 - Updates game details (status, playtime, rating)
+
 `DELETE /games/:id`
 - Removes a game from the user’s library
 
