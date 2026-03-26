@@ -37,53 +37,50 @@ The backend handles application logic, processes requests, and connects to the d
 - Fetch data from external APIs (if used)
 ### Example API Endpoints:
 - `GET /games` – Retrieve user’s games
-POST /games – Add a new game
-PUT /games/:id – Update game status
-DELETE /games/:id – Remove a game
-🗄️ Database
+- `POST /games` – Add a new game
+- `PUT /games/:id` – Update game status
+- `DELETE /games/:id` – Remove a game
 
+## Database
 The database stores all persistent data for the application.
 
-Data Stored:
-User accounts
-Game library entries
-Game metadata (title, genre, platform, etc.)
-Progress tracking (status, playtime)
-Example Schema:
+### Data Stored:
+- User accounts
+- Game library entries
+- Game metadata (title, genre, platform, etc.)
+- Progress tracking (status, playtime)
 
-Users Table
+### Example Schema:
+**Users Table**
+- user_id
+- username
+- email
 
-user_id
-username
-email
+**Games Table**
+- game_id
+- title
+- genre
+- platform
 
-Games Table
+**UserGames Table**
+- user_id
+- game_id
+- status (Playing, Completed, Wishlist)
+- playtime
 
-game_id
-title
-genre
-platform
-
-UserGames Table
-
-user_id
-game_id
-status (Playing, Completed, Wishlist)
-playtime
-🌐 External APIs (Optional)
-
+## External APIs
 The app may integrate external APIs to fetch game data instead of manually entering it.
+### Examples:
+- RAWG API
+- IGDB API
+### Responsibilities:
+- Retrieve game details (title, genre, release date)
+- Provide search functionality for games
 
-Examples:
-RAWG API
-IGDB API
-Responsibilities:
-Retrieve game details (title, genre, release date)
-Provide search functionality for games
-🔄 Data Flow
-User interacts with frontend (e.g., adds a game)
-Frontend sends request to backend API
-Backend processes request and updates database
-Database returns updated data
-Backend sends response to frontend
-Frontend updates UI
+## Data Flow
+- User interacts with frontend (e.g., adds a game)
+- Frontend sends request to backend API
+- Backend processes request and updates database
+- Database returns updated data
+- Backend sends response to frontend
+- Frontend updates UI
