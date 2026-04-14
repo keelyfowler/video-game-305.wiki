@@ -12,19 +12,17 @@ This wiki serves as the central hub for everything related to our project, from 
 
 ### Overview
 The Video Game Tracker App is designed to help users:
-- Track games they’ve played, are playing, or want to play
-- Organize game libraries across platforms
-- View stats and progress
-- Discover and manage gaming habits
+- Track games they’ve played
+- Create and view reviews
+- Discover and favorite games
 
 This project focuses on creating an intuitive, user-friendly experience while maintaining scalable and efficient backend functionality.
 
 ### Features
-- Add and manage games
-- Track playtime and completion status
-- Categorize games (e.g., Completed, Playing, Wishlist)
+- Create and view reviews 
+- Favorite games
 - Search and filter games
-- User profiles and personalized libraries
+- User profiles and friend-ing capabilities
 - Cloud sync / database storage
 
 ### Tech Stack
