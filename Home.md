@@ -29,6 +29,9 @@ This project focuses on creating an intuitive, user-friendly experience while ma
 
 ### Tech Stack
 Frontend: Flutterflow
+
 Backend: Firebase
+
 Database: Firebase, Firestore
-APIs: 
+
+APIs: IGDB API, FlutterFlow AI Agent
