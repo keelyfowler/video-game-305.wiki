@@ -66,7 +66,7 @@ This endpoint searches for video games using the IGDB API and returns a list of 
 * `query`: The search term used to find games.
 
 **Response Format**
-**Body:**
+**Body:**  
 `{`  
   `"games": [`  
     `{`  
@@ -115,7 +115,7 @@ This endpoint retrieves detailed information about a specific game using its ID.
 **Headers:**  
 Content-Type: `application/json`  
 
-**Parameters (Request Body):**
+**Parameters (Request Body):**  
 `{`  
   `"gameId": number`  
 `}`  
@@ -123,29 +123,29 @@ Content-Type: `application/json`
 
 **Response Format**  
 **Body:**  
-`{`
-  `"game": {`
-    `"name": "string",`
-    `"cover": {`
-      `"url": "string"`
-    `},`
-    `"summary": "string",`
-    `"rating": number,`
-    `"first_release_date": number,`
-    `"genres": [`
-      `{ "name": "string" }`
-    `],`
-    `"platforms": [`
-      `{ "name": "string" }`
-    `],`
-    `"developer": "string",`
-    `"esrb": "string",`
-    `"screenshots": [`
-      `{`
-        `"url": "string"`
-      `}`
-    `]`
-  `}`
+`{`  
+  `"game": {`  
+    `"name": "string",`  
+    `"cover": {`  
+      `"url": "string"`  
+    `},`  
+    `"summary": "string",`  
+    `"rating": number,`  
+    `"first_release_date": number,`  
+    `"genres": [`  
+      `{ "name": "string" }`  
+    `],`  
+    `"platforms": [`  
+      `{ "name": "string" }`  
+    `],`  
+    `"developer": "string",`  
+    `"esrb": "string",`  
+    `"screenshots": [`  
+      `{`  
+        `"url": "string"`  
+      `}`  
+    `]`  
+  `}`  
 `}`  
 
 **Notes:**  
@@ -170,8 +170,8 @@ No authentication is required for this endpoint. The function internally handles
 **Response Body:**  
 * All endpoints return JSON-formatted responses.  
 * Errors are returned in the format:  
-`{`
-  `"error": "Error message"`
+`{`  
+  `"error": "Error message"`  
 `}`
 
 ***
