@@ -11,6 +11,7 @@ At a high level, the system consists of:
 
 ## Architecture Diagram (Conceptual)
 
+[architectu
 
 ## Frontend
 The frontend is responsible for all user interactions and presentation logic.
