@@ -1,5 +1,5 @@
-## Video Game Tracker App Wiki
-Welcome to the Video Game Tracker App Wiki!
+## Game Vault App Wiki
+Welcome to the Game Vault App Wiki!
 This wiki serves as the central hub for everything related to our project, from setup and features to development and documentation.
 
 ### Wiki Contents
@@ -11,7 +11,7 @@ This wiki serves as the central hub for everything related to our project, from 
 - [UX Flow](https://github.com/keelyfowler/video-game-305/wiki/UX-Flow)
 
 ### Overview
-The Video Game Tracker App is designed to help users:
+The Game Vault App is designed to help users:
 - Track games they’ve played
 - Create and view reviews
 - Discover and favorite games
