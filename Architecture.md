@@ -11,7 +11,7 @@ At a high level, the system consists of:
 
 ## Architecture Diagram (Conceptual)
 
-[architectu
+![architecture](https://github.com/biancamilena/csc305/blob/main/Screenshot%202026-04-16%20160531.jpg)
 
 ## Frontend
 The frontend is responsible for all user interactions and presentation logic.
