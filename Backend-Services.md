@@ -70,24 +70,84 @@ Firebase Cloud Functions handle external API communication and backend processin
 ### Purpose
 Firestore stores all persistent, user-generated data and supports real-time updates.  
 
-## Collections
+### Collections
+**Users**
+- Stores user profiles and account information
 
-Users
+**Favorites**
+- Stores games marked as favorites by users
 
-Stores user account and profile information
+**Follows**
+- Stores relationships between users
 
-Favorites
+**Reviews**
+- Stores user-generated reviews for games
 
-Stores games marked as favorites by users
+**NPS_Responses**
+- Stores Net Promoter Score survey responses
 
-Follows
+## Database Security
+### Configuration
+Security is enforced using Firebase Firestore security rules.
 
-Stores relationships between users
+### Security Rules
+**Read Access**
+- Users can read their own data
+- Public or shared data access depends on collection design (e.g., reviews may be readable by others)
 
-Reviews
+**Write Access**
+- Users can only modify their own records
+- All writes require authentication
 
-Stores user-generated reviews for games
+**Create/Delete Access**
+- Restricted to authenticated users
+- Ownership validation is enforced
 
-NPS_Responses
+## Metrics / Analytics
+The following metrics are tracked to evaluate performance and user engagement:
 
-Stores Net Promoter Score survey responses
+**Registration Rate**
+- Measures how many users create accounts
+- Tracked via Firebase Authentication or analytics tools
+
+**Net Promoter Score (NPS)**
+- Collected through in-app surveys
+- Stored in the nps_responses collection
+
+**Daily Active Users (DAU)**
+- Measures daily engagement
+- Tracked via analytics tools or authentication activity
+
+**Feature Interaction Rate**
+- Measures usage of core features such as:
+  - Searching games
+  - Adding favorites
+  - Writing reviews
+
+**Feature Completion Rate**
+- Tracks completion of actions such as:
+  - Submitting a review
+  - Adding a favorite
+
+**User Retention**
+- Measured by tracking login frequency and time since last activity
+
+## Configuration
+### Deployment
+Backend services are deployed using:
+- Firebase Cloud Functions (Node.js environment)  
+Deployment process:
+- Firebase CLI is used to deploy functions
+- Functions are hosted on Google Cloud
+
+### Remote Configuration
+- No remote configuration is currently implemented
+
+## Design Considerations
+- **Serverless Architecture:** Uses Firebase Cloud Functions to eliminate the need for a dedicated backend server
+- **Secure API Integration:** IGDB credentials are stored securely and never exposed to the client
+- **Separation of Responsibilities**
+  - Cloud Functions handle external API logic
+  - Firestore manages persistent data
+- **Scalability:** Modular function design allows easy extension of backend features
+- **Real-Time Data Handling:** Firestore enables automatic UI updates without manual refresh
