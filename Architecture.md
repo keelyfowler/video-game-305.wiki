@@ -2,7 +2,7 @@
 This page provides an overview of the system architecture for Game Vault, including how components interact and how data flows throughout the application.
 
 ## System Overview
-The Video Game Tracker App follows a client-server architecture, separating the frontend user interface from backend services and data storage.
+The Game Vault App follows a client-server architecture, separating the frontend user interface from backend services and data storage.
 At a high level, the system consists of:
 - **Frontend (Client):** FlutterFlow app handling UI and user interaction
 - **Backend (Server):** Firebase Cloud Functions handling API requests and IGDB communication
