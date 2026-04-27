@@ -1,87 +1,129 @@
 # Purpose
-This page provides an overview of the system architecture for the Video Game Tracker App (name WIP), including how components interact and how data flows throughout the application.
+This page provides an overview of the system architecture for Game Vault, including how components interact and how data flows throughout the application.
 
 ## System Overview
 The Video Game Tracker App follows a client-server architecture, separating the frontend user interface from backend services and data storage.
 At a high level, the system consists of:
-- **Frontend (Client):** User interface and interaction
-- **Backend (Server):** Business logic and API handling
-- **Database:** Persistent storage for user and game data
-- **External APIs:** Game data sources
+- **Frontend (Client):** FlutterFlow app handling UI and user interaction
+- **Backend (Server):** Firebase Cloud Functions handling API requests and IGDB communication
+- **Database:** Firebase Firestore for storing user-generated data
+- **External APIs:** IGDB (via Twitch OAuth) for game data
 
 ## Architecture Diagram (Conceptual)
 
 ![architecture](https://github.com/biancamilena/csc305/blob/main/Screenshot%202026-04-16%20160531.jpg)
 
 ## Frontend
-The frontend is responsible for all user interactions and presentation logic.
+The frontend is built using FlutterFlow and is responsible for all user interactions and presentation logic.
 
 ### Responsibilities:
-- Display game library and user data
-- Handle user input (add/edit/delete games)
-- Communicate with backend via API requests
-- Render dynamic content (filters, search results)
+- Display game search results and game details
+- Allows users to:
+  - Search for games
+  - Add favorites
+  - Write reviews
+  - Follow other users
+  - Submit NPS responses
+- Send API requests to Firebase Cloud Functions
+- Render dynamic content from API responses
+
 ### Key Components:
-- Game List / Library View
+- Game Search Page
+- Search Results List
 - Game Detail Page
-- Search & Filter System
 - User Profile Dashboard
+- Reviews & Social Features (followers, features)
 
-## Backend
-The backend handles application logic, processes requests, and connects to the database.
+## Backend (Firebase Cloud Functions)
+The backend consists of serverless functions that handle communication with the IGDB API and perform data processing.
 
 ### Responsibilities:
-- Handle API requests from frontend
-- Manage user authentication (if implemented)
-- Process game tracking logic
-- Interact with database
-- Fetch data from external APIs (if used)
-### Example API Endpoints:
-- `GET /games` – Retrieve user’s games
-- `POST /games` – Add a new game
-- `PUT /games/:id` – Update game status
-- `DELETE /games/:id` – Remove a game
+- Handle HTTP requests from the frontend
+- Manage Twitch OAuth authentication for IGDB
+- Fetch and transform game data
+- Enhance media (image URLs, screenshots)
+- Handle CORS for browser compatibility
+
+### Implemtened API Endpoints:
+- `GET /getIGDBToken`
+  - Retrieves an OAuth access token from Twitch
+- `POST /searchGames`
+  - Searches IGDB for games based on a query
+  - Returns up to 10 results with key metadata
+- `POST /getGameDetails`
+  - Retrieves detailed information for a specific game
+  - Includes screenshots, platforms, developer, and ESRB rating
 
 ## Database
-The database stores all persistent data for the application.
+Firestore is used to store all persistent, user-generated data
 
-### Data Stored:
-- User accounts
-- Game library entries
-- Game metadata (title, genre, platform, etc.)
-- Progress tracking (status, playtime)
+### Collections
+**Users**
+- Stores user profiles and account information
 
-### Example Schema:
-**Users Table**
-- user_id
-- username
-- email
+**Favorites**
+- Tracks games that users have marked as favorites
 
-**Games Table**
-- game_id
-- title
-- genre
-- platform
+**Follows**
+- Stores relationships between users (who follows whom)
 
-**UserGames Table**
-- user_id
-- game_id
-- status (Playing, Completed, Wishlist)
-- playtime
+**Reviews**
+- Contains user-written reviews for games
+
+**NPS_Responses**
+- Stores user feedback (Net Promoter Store responses)
+
+### Responsibilities:
+- Persist user data and social interactions
+- Enable personalized experiences (favorites, follows)
+- Store user-generated content (reviews, feedback)
 
 ## External APIs
-The app may integrate external APIs to fetch game data instead of manually entering it.
-### Examples:
-- RAWG API
-- IGDB API
+**IGDB API (via Twitch OAuth)**
+
 ### Responsibilities:
-- Retrieve game details (title, genre, release date)
-- Provide search functionality for games
+- Provide game metadata (name, genre, ratings, release date)
+- Support search functionality
+- Supply cover images and screenshots
+
+### Authentication Flow
+1. Backend requests OAuth token from Twitch
+2. Token is used to authenticate IGDB API calls
+3. Data is retrieved and return to the frontend
 
 ## Data Flow
-- User interacts with frontend (e.g., adds a game)
-- Frontend sends request to backend API
-- Backend processes request and updates database
-- Database returns updated data
-- Backend sends response to frontend
-- Frontend updates UI
+### Game Search Flow
+1. User enters a search query in the frontend
+2. Frontend sends request to `/searchGames`
+3. Backend:
+  - Retrieves OAuth token
+  - Queries IGDB API
+4. Backend returns formatted game list
+5. Frontend displays results
+
+### Game Details Flow
+1. User selects a game
+2. Frontend sends request to `/getGameDetails`
+3. Backend fetches detailed data from IGDB
+4. Backend processes:
+  - Enhances image URLs
+  - Extracts developer
+  - Maps ESRB rating
+5. Frontend renders detailed view
+
+### User Interaction Flow (Firestore)
+1. User performs an action (favorite, follow, review, feedback)
+2. Frontend writes directly to Firestore
+3. Firestore stores and syncs data in real time
+4. Frontend updates UI automatically based on changes
+
+## Key Design Decisions
+- **Serverless Backend:** Firebase Cloud Functions eliminate the need for a dedicated server
+- **Separation of Concerns:**
+  - Cloud Functions → external API logic
+  - Firestore → persistent user data
+- **Secure API Usage:** IGDB credentials are never exposed to the client
+- **Real-Time Database:** Firestore enables instant UI updates without manual refresh
+- **Hybrid Data Model:**
+  - External API → game data
+  - Firestore → user/social data
