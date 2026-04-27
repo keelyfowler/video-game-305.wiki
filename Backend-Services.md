@@ -1,6 +1,6 @@
 # Backend Services Documentation
 ## Purpose
-This document outlines the configuration and usage of backend services integrated into the Video Game Tracker App (name WIP). These services include Authentication, API Services (Cloud Functions / Routes), Database Security, Metrics/Analytics, and Configuration.
+This document outlines the configuration and usage of backend services integrated into the Game Vault. These services include Authentication, API Services (Cloud Functions / Routes), Database Security, Metrics/Analytics, and Configuration.
 
 ## Authentication
 ### Purpose
