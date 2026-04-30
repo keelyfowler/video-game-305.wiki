@@ -113,4 +113,121 @@ Stores games saved by users as favorites.
 **Path**  
 `/follows/{documentId}`  
 
-**Purpose**
+**Purpose**  
+Stores follow relationships between users.  
+
+**Examples Document**  
+```
+{
+  "follower_ref": "/users/UOAzWUrp9LTlU34OHyFMspZUSTc2",
+  "following_ref": "YYOQjrs6C6d5zgDICUckxuWxyr22"
+}
+```
+```
+{
+  "follower_ref": "/users/TcrDz7vTbZOdxbV66K0y4WtVx662",
+  "following_ref": "h46tQGkfbVNkh4GaliTmwyZP0B12"
+}
+```
+**Fields**
+* follower_ref
+  * reference -> user who is following
+* following_ref
+  * string/reference-> user being followed
+
+### Reviews Collection
+**Path**  
+`/reviews/{documentId}`  
+
+**Purpose**  
+Stores user-written reviews and ratings for games.  
+
+**Example Documents**  
+```
+{
+  "game_name": "Minecraft",
+  "rating": 4,
+  "review_text": "not bad",
+  "user_id": "Z56Mi2ZGqINj9Jpi9O5pZOk0gbk1",
+  "timestamp": "2026-04-26T20:48:47Z"
+}
+```
+```
+{
+  "game_name": "Pokémon Pokopia",
+  "rating": 5,
+  "review_text": "Fire",
+  "user_id": "2VMno0LHOxPniUvzwCwZKflfSU43",
+  "timestamp": "2026-04-28T16:13:40Z"
+}
+```
+
+**Fields**
+* game_name
+  * string -> name of reviewed game
+* rating
+  * number -> user rating (1-5)
+* review_text
+  * string -> review content
+* user_id
+  * string -> author of review
+* timestamp
+  * timestamp -> creation time
+
+### NPS Responses Collection  
+**Path**  
+`/nps_responses/{documentId}`  
+
+**Purpose**  
+Stores Net Promoter Score (NPS) feedback from users.  
+
+**Example Documents**  
+```
+{
+  "score": "10",
+  "user_id": "MJ06eUGmm3dYoX0ctz4L0QQO6XV2",
+  "timestamp": "2026-03-31T14:42:30Z"
+}
+```
+```
+{
+  "score": "10",
+  "user_id": "UOAzWUrp9LTlU34OHyFMspZUSTc2",
+  "timestamp": "2026-04-20T23:06:17Z"
+}
+```
+
+**Fields**  
+* score
+  * string -> NPS score (0-10)
+* user_id
+  * string -> user who submitted response
+* timestamp
+  * timestamp-> submission time
+
+## Relationships Between Collections
+* **users -> favorites**
+  * One user can have many favorite games
+* **users -> reviews**
+  * One user can write many reviews
+* **users -> follows**
+  * Users can follow and be followed by other users (self-referencing relationship)
+* **users -> nps_responses**
+  * One user can submit one or more feedback entries
+
+## Data Design Notes
+* Firestore is used as a NoSQL document database, so relationships are handled via:
+  * user_id
+  * Firestore document references (`user_ref`)
+* Game data is stored redundantly in `favorites` for faster UI rendering (denormalization)
+* Reviews and favorites are user-centric and optimized for query-by-user patterns
+* Follow system supports social graph behavior using reference-based relationships
+
+## Summary 
+* The database is structured around four core features:
+  * User identity and profiles (`users`)
+  * Game tracking (`favorites`)
+  * Social interactions (`follows`, `reviews`)
+  * Feedback analytics (`nps_responses`)  
+
+This structure supports a scalable, social game-tracking platform with real-time Firestore integration.
