@@ -3,12 +3,19 @@ Welcome to the Game Vault App Wiki!
 This wiki serves as the central hub for everything related to our project, from setup and features to development and documentation.
 
 ### Wiki Contents
-- [API Documentation](https://github.com/keelyfowler/video-game-305/wiki/API-Documentation)
+- [Overview](https://github.com/keelyfowler/video-game-305/wiki/Overview)
 - [Architecture](https://github.com/keelyfowler/video-game-305/wiki/Architecture)
-- [Backend services](https://github.com/keelyfowler/video-game-305/wiki/Backend-Services)
-- [Database schema](https://github.com/keelyfowler/video-game-305/wiki/Database-Schema)
-- [Metrics](https://github.com/keelyfowler/video-game-305/wiki/Metrics)
 - [UX Flow](https://github.com/keelyfowler/video-game-305/wiki/UX-Flow)
+- [Database Schema](https://github.com/keelyfowler/video-game-305/wiki/Database-Schema)
+- [Metrics](https://github.com/keelyfowler/video-game-305/wiki/Metrics)
+- [API Documentation](https://github.com/keelyfowler/video-game-305/wiki/API-Documentation)
+- [Backend Services](https://github.com/keelyfowler/video-game-305/wiki/Backend-Services)
+- [A/B Testing](https://github.com/keelyfowler/video-game-305/wiki/A-B-Testing)
+- [Personas](https://github.com/keelyfowler/video-game-305/wiki/Personas)
+- [User Research](https://github.com/keelyfowler/video-game-305/wiki/User-Research)
+- [User Stories](https://github.com/keelyfowler/video-game-305/wiki/User-Stories)
+- [Business Plan](https://github.com/keelyfowler/video-game-305/wiki/Business-Plan)
+- [Code of Conduct](https://github.com/keelyfowler/video-game-305/wiki/Code-of-Conduct)
 
 ### Overview
 The Game Vault App is designed to help users:

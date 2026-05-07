@@ -2,6 +2,56 @@
 ## Purpose
 This document describes the Firestore database structure for our Game Vault App. It outlines all collections, document fields, and relationships between users, games, social features, and feedback systems.
 
+## Database Diagram
+
+```mermaid
+erDiagram
+    users {
+        string uid PK
+        string email
+        string display_name
+        string photo_url
+        string phone_number
+        string username
+        string bio
+        string favorite_genre
+        string favorite_game
+        string discord_name
+        string twitch_name
+        boolean has_answered_nps
+        timestamp created_time
+    }
+    reviews {
+        string game_name
+        string user_id FK
+        integer rating
+        string review_text
+        timestamp timestamp
+        reference user_ref FK
+    }
+    favorites {
+        string game_id
+        string game_name
+        string game_desc
+        string game_pic
+        string user_id FK
+        reference user_ref FK
+    }
+    follows {
+        reference follower_ref FK
+        reference following_ref FK
+    }
+    nps_responses {
+        string user_id FK
+        string score
+        timestamp timestamp
+    }
+    users ||--o{ reviews : "writes"
+    users ||--o{ favorites : "saves"
+    users ||--o{ follows : "follows"
+    users ||--o{ nps_responses : "submits"
+```
+
 ## Overview 
 The database is implemented using **Firebase Firestore** and is organized into five main collections:  
 * `users`
@@ -63,6 +113,12 @@ Stores user profile and account information
   * string -> twitch handle
 * favorite_game
   * string -> user's favorite game
+* favorite_genre
+  * string -> user's favorite game genre
+* phone_number
+  * string -> user's phone number (optional)
+* has_answered_nps
+  * boolean -> whether the user has completed the NPS survey (prevents repeat prompts)
 * created_time
   * timestamp -> account creation time
 
@@ -231,3 +287,12 @@ Stores Net Promoter Score (NPS) feedback from users.
   * Feedback analytics (`nps_responses`)  
 
 This structure supports a scalable, social game-tracking platform with real-time Firestore integration.
+
+## JSON Schemas
+
+305Soft standard JSON schemas for each collection are stored in `docs/schemas/` in the main repository.
+
+- [users_schema.json](https://github.com/keelyfowler/video-game-305/blob/main/docs/schemas/users_schema.json)
+- [reviews_schema.json](https://github.com/keelyfowler/video-game-305/blob/main/docs/schemas/reviews_schema.json)
+- [favorites_schema.json](https://github.com/keelyfowler/video-game-305/blob/main/docs/schemas/favorites_schema.json)
+- [nps_responses_schema.json](https://github.com/keelyfowler/video-game-305/blob/main/docs/schemas/nps_responses_schema.json)

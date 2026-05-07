@@ -13,6 +13,44 @@ At a high level, the system consists of:
 
 ![architecture](https://github.com/biancamilena/csc305/blob/main/Screenshot%202026-04-16%20160531.jpg)
 
+## Architecture Diagram (Technical)
+
+```mermaid
+graph TD
+    A[Flutter App] --> B[Firebase Authentication]
+    A --> C[Firestore Database]
+    A --> D[Firebase Analytics]
+    A --> E[Firebase Storage]
+    A --> F[Firebase Remote Config]
+    A --> G[Firebase Cloud Functions]
+    A --> H[Gemini API]
+    A --> I[Firebase Vertex AI]
+
+    G --> J[IGDB API]
+    G --> K[Twitch OAuth]
+
+    C --> L[(users)]
+    C --> M[(reviews)]
+    C --> N[(favorites)]
+    C --> O[(follows)]
+    C --> P[(nps_responses)]
+
+    subgraph Firebase Backend
+        B
+        C
+        D
+        E
+        F
+        G
+    end
+
+    subgraph External APIs
+        J
+        K
+        H
+    end
+```
+
 ## Frontend
 The frontend is built using FlutterFlow and is responsible for all user interactions and presentation logic.
 
@@ -77,6 +115,20 @@ Firestore is used to store all persistent, user-generated data
 - Persist user data and social interactions
 - Enable personalized experiences (favorites, follows)
 - Store user-generated content (reviews, feedback)
+
+## AI Services
+
+### Gemini API
+Used on the Recommended Games page. The app sends the user's favorites list as a prompt and `gemini-2.0-flash` returns one game recommendation with name, genre, and a short description. The `google_generative_ai` SDK is also used for general text generation (`gemini-1.5-pro`) and image-based generation (`gemini-1.5-flash`).
+
+### Firebase Vertex AI
+A `ChatManager` singleton manages multi-turn chat sessions through Firebase Vertex AI. It supports multiple concurrent sessions, configurable model parameters, plain text / markdown / JSON response formats, and multimodal inputs (text, images, audio, video, PDF).
+
+### Firebase Performance Monitoring
+Configured to automatically track app startup time, HTTP request latency, and screen rendering.
+
+### Firebase Remote Config
+Used to control feature flags without a new release. Currently manages the `skip_goes_to_landing` parameter for the profile-creation A/B test. See the Metrics page for details.
 
 ## External APIs
 **IGDB API (via Twitch OAuth)**

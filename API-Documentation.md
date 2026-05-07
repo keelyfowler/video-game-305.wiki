@@ -185,3 +185,100 @@ No authentication is required for this endpoint. The function internally handles
 **Cloud Functions:**  
 * No external authentication is required.
 * All endpoints are publicly accessible and configured with CORS headers to allow browser requests.
+
+***
+
+## 4. Cloud Function - searchGames v2
+
+**Full Path:**
+`https://searchgamev2-pfuvu2mvja-ue.a.run.app`
+
+**Request Method:**
+POST
+
+**Region:** us-east1
+
+**Purpose:**
+Updated version of the searchGames endpoint. Same request and response shape as v1. This is the currently active search used in the app.
+
+**Request Format**
+* **Headers:**
+  * `Content-Type: application/json`
+* **Parameters (Request Body):**
+`{ "query": "string" }`
+
+**Authentication**
+No authentication is required on the client side.
+
+***
+
+## 5. Cloud Function - SearchGame (Callable)
+
+**Type:** Firebase Callable Function
+**Region:** us-east1
+
+**Purpose:**
+An earlier callable version of game search, invoked through the Firebase Functions SDK rather than a direct HTTP call.
+
+**Input:**
+```json
+{
+  "callName": "SearchGameCall",
+  "variables": {
+    "query": "search \"halo\"; fields name,cover.url,summary; limit 20;"
+  }
+}
+```
+
+**Authentication**
+Handled by the Firebase Functions SDK automatically.
+
+***
+
+## 6. Gemini Game Recommendation
+
+**Full Path:**
+`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent`
+
+**Request Method:**
+POST
+
+**Purpose:**
+Sends the user's favorites list to Gemini and returns one game recommendation with name, genre, and a short description. Used on the Recommended Games page.
+
+**Request Format**
+* **Headers:**
+  * `Content-Type: application/json`
+  * `x-goog-api-key: {API_KEY}`
+* **Body:**
+```json
+{
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "The user has the following favorite games: {favorites}. Recommend 1 game with name, genre, and short description."
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Response Format**
+```json
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          { "text": "string (the recommendation text)" }
+        ]
+      }
+    }
+  ]
+}
+```
+
+**Authentication**
+API key passed via the `x-goog-api-key` header. The key is managed in the app configuration and should not be committed to source control in plaintext.
